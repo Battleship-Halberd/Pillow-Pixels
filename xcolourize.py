@@ -155,7 +155,10 @@ def getfromamatrix_fast(image_arr, matrix):
     return image_arr
 
 def createdeterministicimage(mode, width, height):
-    w, h = width // 2, height // 2
+    if width > 1300 or height > 900:
+        w, h = width // 2, height // 2
+    else:
+        w, h = width, height
     image = np.zeros((h, w), dtype=np.uint8)
     denom = w - h // 2
     if denom == 0:
@@ -326,7 +329,10 @@ def createdeterministicimage(mode, width, height):
     return pil.resize((int(width), int(height)), resample=Image.NEAREST)
 
 def createnondeterministicimage(mode, width, height):
-    w, h = width // 2, height // 2
+    if width > 1300 or height > 900:
+        w, h = width // 2, height // 2
+    else:
+        w, h = width, height
     x_grid = np.arange(w, dtype=np.float32)[None, :]
     y_grid = np.arange(h, dtype=np.float32)[:, None]
     denom = w - (h // 2)
