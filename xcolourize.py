@@ -39,7 +39,7 @@ FONTS_DIR = DATA_DIR / "Fonts"
 PAIRS = []
 # "", []
 FINISHEDFOLDER, SINGLETONS = "Test", []
-TARGETSIZE = "2560x1440"
+TARGETSIZE = "1366x768"
 DETERMINISTIC =  [
     "Ocean",
     "Diamonds",
